@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kevin Pi — Software Engineer</title>
-  <meta name="description" content="Backend software engineer in Dallas, Texas. A little over two years at Capital One building observability infrastructure, automation and HR data systems.">
+  <meta name="description" content="Software engineer at Heron Power in Scotts Valley, California. Before that, a little over two years at Capital One building observability infrastructure, automation and HR data systems.">
   <meta name="author" content="Kevin Pi">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f3f3f0">
@@ -13,11 +13,11 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kevinpi.dev/">
   <meta property="og:title" content="Kevin Pi — Software Engineer">
-  <meta property="og:description" content="Backend software engineer in Dallas, Texas. A little over two years at Capital One building observability infrastructure, automation and HR data systems.">
+  <meta property="og:description" content="Software engineer at Heron Power in Scotts Valley, California. Before that, a little over two years at Capital One building observability infrastructure, automation and HR data systems.">
   <meta property="og:image" content="https://kevinpi.dev/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Kevin Pi, backend software engineer">
+  <meta property="og:image:alt" content="Kevin Pi, software engineer, Scotts Valley, California">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Browsers keep their own copy of a site's icon. Raise the ?v= number,
@@ -38,6 +38,8 @@
     "name": "Kevin Pi",
     "jobTitle": "Software Engineer",
     "url": "https://kevinpi.dev/",
+    "image": "https://kevinpi.dev/assets/portrait-540.webp",
+    "worksFor": { "@type": "Organization", "name": "Heron Power" },
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "Boston University" },
     "sameAs": ["https://github.com/kevinmwpi", "https://www.linkedin.com/in/kmpi"]
   }
@@ -61,7 +63,7 @@
 
 <div class="page" id="top">
 
-  <!-- Top of page: the name, a short introduction, and links. -->
+  <!-- Top of page: the name, a portrait, a short introduction, and links. -->
   <header class="hero">
     <h1 class="visually-hidden">Kevin Pi</h1>
 
@@ -82,11 +84,13 @@
     <svg class="name name-first" viewBox="0 0 2715 729" width="2715" height="729" aria-hidden="true" focusable="false"><path d="M643 729 321 314 612 0H435L150 320V0H0V729H150V485L225 407L464 729Z"/><path d="M1220 729V604H825V415H1174V290H825V125H1202V0H675V729Z"/><path d="M1870 0H1719L1560 549L1398 0H1247L1493 729H1620Z"/><path d="M2051 729V0H1901V729Z"/><path d="M2715 729V0H2565V496L2276 0H2122V729H2272V225L2565 729Z"/></svg>
     <svg class="name name-last" viewBox="0 0 756 729" width="756" height="729" aria-hidden="true" focusable="false"><path d="M557 226C557 80 474 0 322 0H0V729H150V469H337C471 469 557 374 557 226ZM407 235C407 309 370 344 290 344H150V125H290C370 125 407 160 407 235Z"/><path d="M756 729V0H606V729Z"/></svg>
 
-    <p class="role">Backend software engineer<span class="visually-hidden">, </span><span class="place">Dallas, Texas</span></p>
-    <p class="lead">I spent a little over two years at Capital One building observability infrastructure and automation on AWS, and data systems for HR. Now I’m building my own projects, from a <span class="nowrap">prediction-market</span> research pipeline to an online <span class="nowrap">co-op</span> game.</p>
+    <!-- The portrait sits on the accent block at every width. -->
+    <img class="portrait" src="assets/portrait-270.webp" srcset="assets/portrait-270.webp 270w, assets/portrait-540.webp 540w" sizes="(min-width: 1300px) 206px, (min-width: 1000px) 150px, (min-width: 700px) 140px, 80px" width="540" height="540" alt="Kevin Pi, smiling, in front of a waterfall in an autumn forest.">
+
+    <p class="role">Software engineer<span class="visually-hidden">, </span><span class="place">Scotts Valley, California</span></p>
+    <p class="lead">I work at Heron Power, a startup building <span class="nowrap">solid-state</span> transformers. Before that I spent a little over two years at Capital One building observability infrastructure and automation on AWS, and data systems for HR. In between I built my own projects, from a <span class="nowrap">prediction-market</span> research pipeline to an online <span class="nowrap">co-op</span> game.</p>
 
     <div class="cta">
-      <p class="status">Open to backend and platform roles.</p>
       <ul class="hero-links">
         <li><a href="https://github.com/kevinmwpi">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/kmpi">LinkedIn</a></li>
@@ -101,172 +105,266 @@
 
   <main>
 
-    <!-- Work -->
+    <!-- Work. Each job is a "chapter": its content first, then the map that
+         shows where it was. On a wide screen the map sits in the left column
+         and stays in view while the chapter scrolls past. -->
     <section class="section" id="work" aria-labelledby="work-heading">
       <h2 id="work-heading">Work</h2>
 
-      <div class="table">
+      <div class="chapters">
 
-        <div class="row">
-          <h3 class="label">Capital One</h3>
-          <div class="body">
-            <p class="title">Software Engineer</p>
-            <p>Two teams in a little over two years: Observability Intelligence, on the company’s monitoring platforms, and People Tech, on HR data systems.</p>
+        <article class="chapter" aria-labelledby="work-heron">
+          <div class="chapter-main">
+            <header class="chapter-head">
+              <h3 id="work-heron">Heron Power</h3>
+              <p class="title">Software Engineer</p>
+              <p class="when">Nov&nbsp;2026 – present</p>
+            </header>
+            <div class="body">
+              <p>Heron Power builds <span class="nowrap">solid-state</span> transformers for data centers, solar farms and <span class="nowrap">grid-scale</span> batteries. I joined as a software engineer in November&nbsp;2026.</p>
+            </div>
           </div>
-          <p class="aside"><span class="when">Aug&nbsp;2023 – Oct&nbsp;2025</span><br><span class="small">McLean, Virginia</span></p>
-        </div>
+          <figure class="chapter-side place">
+            <div class="map reveal">
+              <img src="assets/map-scotts-valley.svg" width="600" height="600" alt="Map of central California. A pin marks Scotts Valley, on the coast south of San Francisco Bay." loading="lazy" decoding="async">
+              <span class="pin" aria-hidden="true"></span>
+            </div>
+            <figcaption class="small"><span class="where">Scotts Valley, California</span> <span class="coords">37.05°&nbsp;N, 122.01°&nbsp;W</span></figcaption>
+          </figure>
+        </article>
 
-        <div class="row">
-          <h4 class="label label-plain">Observability Intelligence</h4>
-          <div class="items">
+        <article class="chapter" aria-labelledby="work-capital-one">
+          <div class="chapter-main">
+            <header class="chapter-head">
+              <h3 id="work-capital-one">Capital One</h3>
+              <p class="title">Software Engineer</p>
+              <p class="when">Aug&nbsp;2023 – Oct&nbsp;2025</p>
+            </header>
+            <div class="body">
+              <p>Two teams in a little over two years. On Observability Intelligence I worked on the monitoring platforms that engineering teams across the company rely on for their dashboards and alerts. On People Tech I built data systems for HR.</p>
+            </div>
 
-            <article class="item">
-              <h5 class="title">OpenTelemetry release validation</h5>
-              <p class="result"><strong>30,000+</strong> <span class="small">telemetry comparisons</span></p>
-              <p class="desc">Built a validation framework for OpenTelemetry releases, with infrastructure provisioned through AWS CloudFormation, to confirm production compatibility across 23&nbsp;OS versions.</p>
-            </article>
+            <figure class="media banner reveal">
+              <img src="assets/capital-one-hq-784.webp" srcset="assets/capital-one-hq-784.webp 784w, assets/capital-one-hq-1176.webp 1176w, assets/capital-one-hq-1568.webp 1568w" sizes="(min-width: 1440px) 1014px, (min-width: 1000px) calc(75vw - 66px), (min-width: 700px) calc(66.7vw - 48px), calc(100vw - 40px)" width="1568" height="882" alt="Three glass office towers, each carrying the Capital One logo, above a line of trees." loading="lazy" decoding="async">
+              <figcaption class="small">Capital One headquarters in McLean, Virginia. Photo by <a href="https://flickr.com/photos/83136374@N05/53890423203">ajay_suresh</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC&nbsp;BY&nbsp;2.0</a>, cropped and resized.</figcaption>
+            </figure>
 
-            <article class="item">
-              <h5 class="title">Dashboard cost remediation</h5>
-              <p class="result"><strong>80%</strong> <span class="small">less enterprise monitoring compute</span></p>
-              <p class="desc">Found misconfigured query intervals that were silently inflating cost, then scripted bulk updates to 60,000+ dashboards through New Relic’s GraphQL API.</p>
-            </article>
+            <section class="team" aria-labelledby="team-observability">
+              <header class="team-head">
+                <h4 id="team-observability">Observability Intelligence</h4>
+                <p class="small">The company’s monitoring platforms</p>
+              </header>
 
-            <article class="item">
-              <h5 class="title">Change management for monitoring</h5>
-              <p class="result"><strong>1.4M+</strong> <span class="small">production alerts and dashboards</span></p>
-              <p class="desc">Built a platform-wide change management system to update production alerts and dashboards with zero downtime, enabling safe schema evolution across monitoring systems.</p>
-            </article>
+              <article class="case">
+                <h5 class="title">OpenTelemetry release validation</h5>
+                <p class="result"><strong>30,000+</strong> <span class="small">telemetry comparisons in every run, across 23&nbsp;OS versions</span></p>
+                <div class="desc">
+                  <p>A new release of the company’s OpenTelemetry agents could rename a metric or an attribute, and every dashboard and alert that queried the old name would quietly stop working. I built the framework that checks each release before it ships.</p>
+                  <p>Two pipelines run side by side, one for each agent version, and each deploys the same 23&nbsp;OS configurations through AWS CloudFormation. A test script sends identical traffic through both fleets. A second script then pulls every metric and attribute from New Relic through its GraphQL API and compares the two: names must match exactly, and values must fall within a tolerance.</p>
+                  <p>The agent team reviews the report and signs off before release. It caught renamed latency attributes before they reached production, and the team has run it on every monthly release since.</p>
+                </div>
+              </article>
 
-            <article class="item">
-              <h5 class="title">Regional failover</h5>
-              <p class="desc">Simplified regional disaster recovery to one-click failover by onboarding EventBridge, Lambda, Batch and load balancers into a centralized failover platform.</p>
-            </article>
+              <article class="case">
+                <h5 class="title">Dashboard cost remediation</h5>
+                <p class="result"><strong>80%</strong> <span class="small">less compute from 60,000+ default dashboards</span></p>
+                <div class="desc">
+                  <p>Default dashboards, created automatically for every new service, queried New Relic at a far finer interval than anyone needed. Tens of thousands of them were using compute whether or not anyone was looking.</p>
+                  <p>I learned New Relic’s GraphQL API in one sprint, wrote a script to find the default dashboards nobody had opened in a year, proved the change on a <span class="nowrap">non-production</span> account, and then updated 60,000+ dashboards in a single run.</p>
+                </div>
+              </article>
 
-            <article class="item">
-              <h5 class="title">Health monitoring on Kubernetes</h5>
-              <p class="desc">Managed the Kubernetes clusters hosting distributed monitoring minions, which continuously tested health endpoints across observability platforms to support availability and catch service failures early.</p>
-            </article>
+              <article class="item">
+                <h5 class="title">Change management for monitoring</h5>
+                <p class="result"><strong>1.4M+</strong> <span class="small">production alerts and dashboards</span></p>
+                <p class="desc">Built a platform-wide change management system to update production alerts and dashboards with zero downtime, enabling safe schema evolution across monitoring systems.</p>
+              </article>
 
-            <article class="item">
-              <h5 class="title">Secrets rotation</h5>
-              <p class="desc">Built a Lambda-based secrets rotation system that automated cross-account credential distribution through internal secrets management infrastructure, reducing the operational risk of static API tokens.</p>
-            </article>
+              <article class="item">
+                <h5 class="title">Regional failover</h5>
+                <p class="desc">Simplified regional disaster recovery to one-click failover by onboarding EventBridge, Lambda, Batch and load balancers into a centralized failover platform.</p>
+              </article>
 
+              <article class="item">
+                <h5 class="title">Health monitoring on Kubernetes</h5>
+                <p class="desc">Managed the Kubernetes clusters hosting distributed monitoring minions, which continuously tested health endpoints across observability platforms to support availability and catch service failures early.</p>
+              </article>
+
+              <article class="item">
+                <h5 class="title">Secrets rotation</h5>
+                <p class="result"><strong>20+</strong> <span class="small">live tokens moved, with no team broken</span></p>
+                <p class="desc">Built a Lambda-based secrets rotation system that automated cross-account credential distribution through internal secrets management infrastructure, reducing the operational risk of static API tokens. An old token was retired only after its team confirmed the new one worked.</p>
+              </article>
+            </section>
+
+            <section class="team" aria-labelledby="team-people">
+              <header class="team-head">
+                <h4 id="team-people">People Tech</h4>
+                <p class="small">HR data systems</p>
+              </header>
+
+              <article class="case">
+                <h5 class="title">HR data deletion platform</h5>
+                <p class="result"><strong>90%</strong> <span class="small">less manual work on a job that ran every two weeks</span></p>
+                <div class="desc">
+                  <p>HR compliance regularly asks for sensitive employee data to be deleted from Snowflake and the internal warehouses, and engineers used to run those deletions by hand.</p>
+                  <p>With one other engineer I designed and built the replacement. Each request becomes a pull request that needs two approvals. Once it is approved, a Lambda runs the deletion in every store, and a check afterwards confirms that no records remain. It shipped in under two sprints and added validation and an audit trail to a sensitive workflow.</p>
+                </div>
+              </article>
+
+              <article class="item">
+                <h5 class="title">Internal HR API</h5>
+                <p class="result"><strong>1M+</strong> <span class="small">requests a day</span></p>
+                <p class="desc">Maintained and extended an internal HR API: schema changes, caching improvements and cross-team debugging of client integration issues. In one case I traced a client’s stale search results to a request on every keystroke, with slower responses arriving out of order, and made the case for debouncing in the client instead of rate limiting an API that every other team shared.</p>
+              </article>
+
+              <article class="item">
+                <h5 class="title">Sentiment analysis integration</h5>
+                <p class="desc">Paired with an ML engineer on a proof of concept for Capital One’s newly released enterprise ML platform. They built the BERT model that scores interviewer feedback. I connected the HR data pipeline to it, so each daily batch came back with a sentiment score. It went to production after I rotated to my next team.</p>
+              </article>
+            </section>
           </div>
-        </div>
+          <figure class="chapter-side place">
+            <div class="map reveal">
+              <img src="assets/map-mclean.svg" width="600" height="600" alt="Map of the mid-Atlantic United States. A pin marks McLean, Virginia, beside Washington, D.C." loading="lazy" decoding="async">
+              <span class="pin" aria-hidden="true"></span>
+            </div>
+            <figcaption class="small"><span class="where">McLean, Virginia</span> <span class="coords">38.93°&nbsp;N, 77.18°&nbsp;W</span></figcaption>
+          </figure>
+        </article>
 
-        <div class="row">
-          <h4 class="label label-plain">People Tech</h4>
-          <div class="items">
-
-            <article class="item">
-              <h5 class="title">HR data deletion platform</h5>
-              <p class="result"><strong>90%</strong> <span class="small">less manual work</span></p>
-              <p class="desc">Architected an approval-backed deletion platform across Snowflake and internal warehouses, adding validation and auditability for sensitive data workflows.</p>
-            </article>
-
-            <article class="item">
-              <h5 class="title">Internal HR API</h5>
-              <p class="result"><strong>1M+</strong> <span class="small">requests a day</span></p>
-              <p class="desc">Maintained and extended an internal HR API: schema changes, caching improvements and cross-team debugging of client integration issues.</p>
-            </article>
-
-            <article class="item">
-              <h5 class="title">Sentiment analysis integration</h5>
-              <p class="desc">Integrated a BERT-based sentiment analysis model for interviewer feedback into a production HR pipeline, delivering a proof of concept for Capital One’s newly released enterprise ML platform.</p>
-            </article>
-
+        <article class="chapter" aria-labelledby="work-massmutual">
+          <div class="chapter-main">
+            <header class="chapter-head">
+              <h3 id="work-massmutual">MassMutual</h3>
+              <p class="title">Software Engineering Extern</p>
+              <p class="when">Sep – Dec&nbsp;2022</p>
+            </header>
+            <div class="body">
+              <p>Built an internal support chatbot for Slack with Amazon Lex and the Slack APIs. It used <span class="nowrap">NLP-based</span> routing to point people to the right technical documentation, to improve onboarding and <span class="nowrap">self-service</span> access.</p>
+            </div>
           </div>
-        </div>
+          <figure class="chapter-side place">
+            <div class="map reveal">
+              <img src="assets/map-boston.svg" width="600" height="600" alt="Map of New England. A pin marks Boston, on the Massachusetts coast." loading="lazy" decoding="async">
+              <span class="pin" aria-hidden="true"></span>
+            </div>
+            <figcaption class="small"><span class="where">Boston, Massachusetts</span> <span class="coords">42.36°&nbsp;N, 71.06°&nbsp;W</span></figcaption>
+          </figure>
+        </article>
 
-        <div class="row">
-          <h3 class="label">MassMutual</h3>
-          <div class="body">
-            <p class="title">Software Engineering Extern</p>
-            <p>Built an internal Slack support chatbot using Amazon Lex, Slack APIs and NLP-based routing to improve onboarding and self-service access to technical documentation.</p>
+        <article class="chapter" aria-labelledby="work-source-corp">
+          <div class="chapter-main">
+            <header class="chapter-head">
+              <h3 id="work-source-corp">Source Corp</h3>
+              <p class="title">Software Developer Intern</p>
+              <p class="when">May – Aug&nbsp;2022</p>
+            </header>
+            <div class="body">
+              <p>Created automated Selenium regression tests for critical workflows under load, supporting 1,000+ concurrent sessions while reducing manual QA effort.</p>
+            </div>
           </div>
-          <p class="aside"><span class="when">Sep – Dec&nbsp;2022</span><br><span class="small">Boston, Massachusetts</span></p>
-        </div>
-
-        <div class="row">
-          <h3 class="label">Source Corp</h3>
-          <div class="body">
-            <p class="title">Software Developer Intern</p>
-            <p>Created automated Selenium regression tests for critical workflows under load, supporting 1,000+ concurrent sessions while reducing manual QA effort.</p>
-          </div>
-          <p class="aside"><span class="when">May – Aug&nbsp;2022</span><br><span class="small">Warsaw, Poland</span></p>
-        </div>
+          <figure class="chapter-side place">
+            <div class="map reveal">
+              <img src="assets/map-warsaw.svg" width="600" height="600" alt="Map of Poland and its neighbours. A pin marks Warsaw, east of the centre of the country." loading="lazy" decoding="async">
+              <span class="pin" aria-hidden="true"></span>
+            </div>
+            <figcaption class="small"><span class="where">Warsaw, Poland</span> <span class="coords">52.23°&nbsp;N, 21.01°&nbsp;E</span></figcaption>
+          </figure>
+        </article>
 
       </div>
     </section>
 
-    <!-- Projects -->
+    <!-- Projects. The first two are chapters with a screenshot; the rest are
+         rows. -->
     <section class="section" id="projects" aria-labelledby="projects-heading">
       <h2 id="projects-heading">Projects</h2>
 
-      <div class="table">
+      <div class="intro">
+        <p>Personal projects from 2026, built largely by directing AI coding agents (Claude Code and Codex).</p>
+      </div>
 
-        <div class="row">
-          <p class="body">Personal projects from 2026, built largely by directing AI coding agents (Claude Code and Codex).</p>
-        </div>
+      <div class="chapters">
 
-        <div class="row is-link has-figure">
-          <div class="label">
-            <h3>MarketSignalOS</h3>
-            <p class="kind small">Prediction-market research</p>
+        <article class="chapter" aria-labelledby="project-marketsignalos">
+          <div class="chapter-main">
+            <header class="chapter-head">
+              <h3 id="project-marketsignalos">MarketSignalOS</h3>
+              <p class="kind">Prediction-market research</p>
+            </header>
+
+            <figure class="media shot reveal">
+              <a href="https://kevinmwpi.github.io/marketsignalos/"><img src="assets/mso-home-870.webp" srcset="assets/mso-home-870.webp 870w, assets/mso-home-1740.webp 1740w" sizes="(min-width: 1440px) 1014px, (min-width: 1000px) calc(75vw - 66px), (min-width: 700px) calc(66.7vw - 48px), calc(100vw - 40px)" width="1740" height="768" alt="Open the live MarketSignalOS dashboard. Screenshot of its home page, headed Polymarket wallet research: a panel titled Wallets to research, labelled as a dated snapshot with skill not evaluated, above a search box." loading="lazy" decoding="async"></a>
+              <figcaption class="small">The live dashboard’s home page, captured 2&nbsp;December&nbsp;2026. It says what it has not established as plainly as what it shows.</figcaption>
+            </figure>
+
+            <div class="body">
+              <p>Can you find Polymarket wallets whose trading shows real forecasting skill, and would following them have paid off after costs? MarketSignalOS collects public wallet history, scores each wallet with a Bayesian model of its edge over the market’s own prices, and surfaces a wallet only if it passes all 13 evidence gates.</p>
+              <p>Result so far: on a June 2026 snapshot of 833 wallets, none qualify, and the write-ups document why.</p>
+              <p>The live dashboard is a static page showing a small, unscored sample of public trades, refreshed every six hours by GitHub Actions. The FastAPI service for scored signals is built and tested but not deployed.</p>
+            </div>
+
+            <!-- Counts from the project's gate attrition report (2026-09-10).
+                 Bar widths are set in assets/style.css, one rule per count. -->
+            <div class="figure">
+              <table class="gates">
+                <caption>Wallets left after each gate, June 2026 snapshot</caption>
+                <tbody>
+                  <tr><th scope="row">Wallets scored</th><td><span class="n">833</span><span class="length" data-left="833"></span></td></tr>
+                  <tr><th scope="row">Complete data, gates&nbsp;1–6</th><td><span class="n">125</span><span class="length" data-left="125"></span></td></tr>
+                  <tr><th scope="row">At least 20 settled events, gate&nbsp;7</th><td><span class="n">42</span><span class="length" data-left="42"></span></td></tr>
+                  <tr><th scope="row">Skill and edge tests, gates&nbsp;8–9</th><td><span class="n">3</span><span class="length" data-left="3"></span></td></tr>
+                  <tr><th scope="row">Profitable, gate&nbsp;10</th><td><span class="n">1</span><span class="length" data-left="1"></span></td></tr>
+                  <tr><th scope="row">Recent activity and edge, gates&nbsp;11–12</th><td><span class="n">1</span><span class="length" data-left="1"></span></td></tr>
+                  <tr><th scope="row">Closing-line value, gate&nbsp;13</th><td><span class="n">0</span></td></tr>
+                </tbody>
+              </table>
+              <p class="note small">Gate 13 needs each market’s price shortly before it closed. The snapshot held about 1.5&nbsp;days of prices against 4.5&nbsp;years of trades, so it could not test the last wallet, and whether following would pay after costs is still open.</p>
+            </div>
           </div>
-          <div class="body">
-            <p>Can you find Polymarket wallets whose trading shows real forecasting skill, and would following them have paid off after costs? MarketSignalOS collects public wallet history, scores each wallet with a Bayesian model of its edge over the market’s own prices, and surfaces a wallet only if it passes all 13 evidence gates.</p>
-            <p>Result so far: on a June 2026 snapshot of 833 wallets, none qualify, and the write-ups document why.</p>
-            <p>The live dashboard is a static page showing a small, unscored sample of public trades, refreshed every six hours by GitHub Actions. The FastAPI service for scored signals is built and tested but not deployed.</p>
-          </div>
-          <!-- Counts from the project's gate attrition report (2026-09-10).
-               Bar widths are set in assets/style.css, one rule per count. -->
-          <div class="figure">
-            <table class="gates">
-              <caption>Wallets left after each gate, June 2026 snapshot</caption>
-              <tbody>
-                <tr><th scope="row">Wallets scored</th><td><span class="n">833</span><span class="length" data-left="833"></span></td></tr>
-                <tr><th scope="row">Complete data, gates&nbsp;1–6</th><td><span class="n">125</span><span class="length" data-left="125"></span></td></tr>
-                <tr><th scope="row">At least 20 settled events, gate&nbsp;7</th><td><span class="n">42</span><span class="length" data-left="42"></span></td></tr>
-                <tr><th scope="row">Skill and edge tests, gates&nbsp;8–9</th><td><span class="n">3</span><span class="length" data-left="3"></span></td></tr>
-                <tr><th scope="row">Profitable, gate&nbsp;10</th><td><span class="n">1</span><span class="length" data-left="1"></span></td></tr>
-                <tr><th scope="row">Recent activity and edge, gates&nbsp;11–12</th><td><span class="n">1</span><span class="length" data-left="1"></span></td></tr>
-                <tr><th scope="row">Closing-line value, gate&nbsp;13</th><td><span class="n">0</span></td></tr>
-              </tbody>
-            </table>
-            <p class="note small">Gate 13 needs each market’s price shortly before it closed. The snapshot held about 1.5&nbsp;days of prices against 4.5&nbsp;years of trades, so it could not test the last wallet, and whether following would pay after costs is still open.</p>
-          </div>
-          <div class="aside">
+          <div class="chapter-side meta">
             <ul class="links">
-              <li><a class="stretch" href="https://kevinmwpi.github.io/marketsignalos/">Live dashboard<span class="visually-hidden">: MarketSignalOS</span></a></li>
+              <li><a href="https://kevinmwpi.github.io/marketsignalos/">Live dashboard<span class="visually-hidden">: MarketSignalOS</span></a></li>
               <li><a href="https://github.com/kevinmwpi/marketsignalos">Code<span class="visually-hidden">: MarketSignalOS</span></a></li>
             </ul>
             <p class="stack small">Python, FastAPI, React, TypeScript, GitHub Actions, Railway</p>
           </div>
-        </div>
+        </article>
 
-        <div class="row is-link has-figure">
-          <div class="label">
-            <h3>Flash Golf</h3>
-            <p class="kind small">Co-op browser game</p>
+        <article class="chapter" aria-labelledby="project-flash-golf">
+          <div class="chapter-main">
+            <header class="chapter-head">
+              <h3 id="project-flash-golf">Flash Golf</h3>
+              <p class="kind">Co-op browser game</p>
+            </header>
+
+            <figure class="media shot reveal">
+              <a href="https://flash-golf.vercel.app"><img src="assets/flash-golf-title-870.webp" srcset="assets/flash-golf-title-870.webp 870w, assets/flash-golf-title-1740.webp 1740w" sizes="(min-width: 1440px) 1014px, (min-width: 1000px) calc(75vw - 66px), (min-width: 700px) calc(66.7vw - 48px), calc(100vw - 40px)" width="1740" height="979" alt="Play Flash Golf. Screenshot of its title screen: a cartoon golf course under a blue sky, with buttons for Solo, Local 2P and Online above the first four holes of World 1." loading="lazy" decoding="async"></a>
+              <figcaption class="small">The title screen. Play both balls yourself, share one screen with a friend, or play online with a room code.</figcaption>
+            </figure>
+
+            <div class="body">
+              <p>A two-ball co-op golf puzzle game in the browser. The rules run as a deterministic 60&nbsp;Hz simulation, and online games run on an authoritative WebSocket server, so clients only draw what the server simulates. A beam-search solver plays the real simulation to check that every hole can be finished, and that the co-op holes can’t be finished by one ball alone.</p>
+            </div>
+
+            <figure class="figure reveal">
+              <img src="assets/flash-golf-870.webp" srcset="assets/flash-golf-870.webp 870w, assets/flash-golf-1740.webp 1740w" sizes="(min-width: 1440px) 553px, (min-width: 1000px) 39vw, (min-width: 700px) 62vw, 100vw" width="1740" height="979" alt="A Flash Golf hole: the blue golfer aims along a dotted arc toward a door, between a gate only the blue ball can pass and a gate only the red ball can pass." loading="lazy" decoding="async">
+              <figcaption class="small">Hole 3, Colour Keys. The dotted arc runs the real physics, and each coloured gate lets only its own ball through.</figcaption>
+            </figure>
           </div>
-          <div class="body">
-            <p>A two-ball co-op golf puzzle game in the browser. Play both balls yourself, share one screen with a friend, or play online with a room code. The rules run as a deterministic 60&nbsp;Hz simulation, and online games run on an authoritative WebSocket server, so clients only draw what the server simulates. A beam-search solver plays the real simulation to check that every hole can be finished, and that the co-op holes can’t be finished by one ball alone.</p>
-          </div>
-          <figure class="figure">
-            <img src="assets/flash-golf-870.webp" srcset="assets/flash-golf-870.webp 870w, assets/flash-golf-1740.webp 1740w" sizes="(min-width: 1440px) 553px, (min-width: 1000px) 39vw, (min-width: 700px) 62vw, 100vw" width="1740" height="979" alt="A Flash Golf hole: the blue golfer aims along a dotted arc toward a door, between a gate only the blue ball can pass and a gate only the red ball can pass." loading="lazy" decoding="async">
-            <figcaption class="small">Hole 3, Colour Keys. The dotted arc runs the real physics, and each coloured gate lets only its own ball through.</figcaption>
-          </figure>
-          <div class="aside">
+          <div class="chapter-side meta">
             <ul class="links">
-              <li><a class="stretch" href="https://flash-golf.vercel.app">Play<span class="visually-hidden">: Flash Golf</span></a></li>
+              <li><a href="https://flash-golf.vercel.app">Play<span class="visually-hidden">: Flash Golf</span></a></li>
               <li><a href="https://github.com/kevinmwpi/flash_gimme_golf">Code<span class="visually-hidden">: Flash Golf</span></a></li>
             </ul>
             <p class="stack small">TypeScript, React, Canvas, Node.js, WebSockets, Fly.io, Vercel</p>
           </div>
-        </div>
+        </article>
+
+      </div>
+
+      <div class="table">
 
         <div class="row is-link">
           <div class="label">
@@ -364,7 +462,7 @@
       <div class="table">
 
         <div class="row">
-          <p class="body">Open to backend and platform roles, on site or remote. Based in Dallas and open to relocating, including to the Bay Area.</p>
+          <p class="body">I’m based in Scotts Valley, California. Email is the quickest way to reach me.</p>
         </div>
 
         <div class="row is-link">
@@ -389,7 +487,7 @@
 
   <footer class="footer">
     <p class="copyright small">© 2026 Kevin Pi</p>
-    <p class="colophon small">Set in TeX Gyre Heros. Built without a framework.</p>
+    <p class="colophon small">Set in TeX Gyre Heros. Maps drawn from Natural Earth data. Built without a framework.</p>
     <p class="source small"><a href="https://github.com/kevinmwpi/kevinmwpi.github.io">Source</a></p>
   </footer>
 

@@ -1,9 +1,10 @@
 /*
   kevinpi.dev
   Plain CSS, no build step. In order:
-  1 Fonts and tokens    2 Base            3 Page grid     4 Top of page
-  5 Sections and rows   6 Contact, footer 7 Pinned bar    8 Tablet
-  9 Desktop             10 Motion         11 Print
+  1 Fonts and tokens    2 Base              3 Page grid     4 Top of page
+  5 Sections and rows   6 Chapters, media   7 Contact, footer
+  8 Pinned bar          9 Tablet            10 Desktop
+  11 Motion             12 Print
 */
 
 /* 1 Fonts and tokens ------------------------------------------------------ */
@@ -178,6 +179,8 @@ a:focus-visible {
 
 .hero,
 .row,
+.chapter,
+.intro,
 .footer,
 .bar-inner {
   display: grid;
@@ -189,7 +192,7 @@ a:focus-visible {
 
 /* Phone layout, top to bottom: section links, KEVIN, PI with an accent block
    running from its last letter to the edge of the screen, the introduction,
-   then availability and contact links. Rows are numbered so the wider layouts
+   then contact links. Rows are numbered so the wider layouts
    can rearrange them. */
 
 .hero {
@@ -262,12 +265,29 @@ a:focus-visible {
   background: var(--accent);
 }
 
-/* The role sits inside the block, in its bottom left corner. */
+/* The portrait sits on the block, at its right-hand end. It is the one round
+   shape on a page of rectangles, so it reads as a face before it reads as
+   layout. Its width follows the height of the name, so it always fits. */
+.portrait {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  justify-self: end;
+  align-self: center;
+  width: calc(var(--name-h) - 2 * var(--inset));
+  height: auto;
+  aspect-ratio: 1;
+  margin: var(--name-gap) calc(var(--inset) - var(--bleed)) 0 0;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* The role sits inside the block, in its bottom left corner, and stops short
+   of the portrait. */
 .role {
   grid-column: 1 / -1;
   grid-row: 3;
   align-self: end;
-  margin: 0 0 calc(var(--inset) + var(--trim)) calc(27.85% + var(--inset));
+  margin: 0 calc(var(--name-h) - var(--inset) - var(--bleed) + 8px) calc(var(--inset) + var(--trim)) calc(27.85% + var(--inset));
   font-size: 0.875rem;
   font-size: clamp(0.875rem, 4.4cqw, 1.3125rem);
   font-weight: 700;
@@ -292,20 +312,7 @@ a:focus-visible {
 .cta {
   grid-column: 1 / -1;
   grid-row: 5;
-  margin-top: 14px;
-}
-
-.status::before {
-  content: "";
-  display: inline-block;
-  width: 0.56em;
-  height: 0.56em;
-  margin-right: 0.5em;
-  background: var(--accent);
-}
-
-.hero-links {
-  margin-top: 8px;
+  margin-top: 10px;
 }
 
 /* 5 Sections and rows ----------------------------------------------------- */
@@ -358,7 +365,10 @@ a:focus-visible {
 }
 
 .row::before,
-.item + .item::before {
+.chapter::before,
+.team-head::before,
+.case::before,
+.item::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;
@@ -429,23 +439,37 @@ a:focus-visible {
   white-space: nowrap;
 }
 
-/* Work items: title, result, description. */
+/* Pieces of work inside a team: title, result, description. A "case" is one
+   told at length, with its number set large. An "item" is one told in a
+   sentence or two. A gray rule opens each. */
 
+.case,
 .item {
   position: relative;
   padding-block: 16px 18px;
 }
 
-.item + .item::before {
+.case::before,
+.item::before {
   background: var(--rule);
 }
 
-.item:first-child {
-  padding-top: 0;
+.team > :last-child {
+  padding-bottom: 0;
 }
 
-.item:last-child {
-  padding-bottom: 0;
+.case {
+  padding-block: 20px 26px;
+}
+
+.case .title {
+  font-size: 1.3125rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.desc p + p {
+  margin-top: 0.6em;
 }
 
 .result {
@@ -459,6 +483,25 @@ a:focus-visible {
 .result strong {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+}
+
+.case .result {
+  display: block;
+  margin-block: 10px 12px;
+}
+
+.case .result strong {
+  display: block;
+  font-size: 2.75rem;           /* for browsers without container units */
+  font-size: clamp(2.75rem, 12cqw, 3.75rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.case .result .small {
+  display: block;
+  max-width: 20em;
+  margin-top: 6px;
 }
 
 /* Evidence for a project: a chart or a screenshot, under its description and
@@ -630,7 +673,215 @@ a:focus-visible {
   }
 }
 
-/* 6 Contact and footer ---------------------------------------------------- */
+/* 6 Chapters and media ----------------------------------------------------- */
+
+/* A chapter is one job or one large project. It has two parts: the main
+   column, and a side column that holds a map (a job) or links (a project).
+   The main column comes first in the HTML so that the heading is read first;
+   on a wide screen the side column is placed to its left and stays in view
+   while the chapter scrolls past. */
+
+.intro {
+  padding-bottom: 22px;
+}
+
+.intro > * {
+  grid-column: 1 / -1;
+  max-width: 36em;
+}
+
+.chapters {
+  border-bottom: 1px solid var(--ink);
+}
+
+/* The rows after a set of chapters start on that same rule, not a second one. */
+.chapters + .table > .row:first-child::before {
+  content: none;
+}
+
+.chapter {
+  position: relative;
+  padding-block: 20px 48px;
+}
+
+.chapter > * {
+  grid-column: 1 / -1;
+}
+
+.chapter-head h3 {
+  margin-left: -0.04em;         /* pulls the first letter onto the margin */
+  font-size: 2rem;              /* for browsers without container units */
+  font-size: clamp(2rem, 4.4cqw, 2.75rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.chapter-head .title,
+.chapter-head .kind {
+  margin-top: 8px;
+}
+
+.chapter-head .kind,
+.chapter-head .when {
+  color: var(--gray);
+}
+
+.chapter-main > .body {
+  margin-top: 14px;
+}
+
+.chapter-main > .media,
+.chapter-main > .figure {
+  margin-top: 24px;
+}
+
+/* Teams inside a job. A black rule opens each, as it does a chapter. */
+
+.team {
+  margin-top: 40px;
+}
+
+.team-head {
+  position: relative;
+  padding-block: 14px 16px;
+}
+
+.team-head h4 {
+  font-size: 1.3125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* A photograph or a screenshot across the main column. */
+
+.media {
+  margin: 0;
+}
+
+.media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.media figcaption {
+  max-width: 36em;
+  margin-top: 8px;
+}
+
+/* The headquarters photograph is a 16:9 picture shown as a wider band on a
+   desktop. The crop keeps the tops of the towers and gives up the trees. */
+.banner img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+/* A screenshot is a link to the thing it shows. A hairline frame keeps a
+   pale screen from dissolving into the paper, and the accent color frames it
+   under the pointer. */
+.shot a {
+  display: block;
+  border: 1px solid var(--ink);
+  text-decoration-line: none;
+  transition: box-shadow 160ms linear;
+}
+
+.shot a:focus-visible {
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .shot a:hover {
+    background: none;
+    box-shadow: 0 0 0 6px var(--accent);
+  }
+}
+
+/* Where a job was: a map with a pin. Every map is drawn at the same scale,
+   about 900 km across, with the place at its exact center, so the pin is
+   always in the middle and the crop can change shape freely: a band on a
+   phone, a square beside the text when there is room. */
+
+.place {
+  order: -1;                    /* on a phone the map opens the chapter */
+  margin: 0 0 18px;
+}
+
+.map {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--ink);
+}
+
+.map img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.place figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 12px;
+  margin-top: 8px;
+}
+
+.place .where {
+  color: var(--ink);
+}
+
+.coords {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The pin. Its anchor is a point at the center of the map. The dot marks the
+   exact spot; the head is a square with three round corners, turned so the
+   sharp one points down at the dot. */
+.pin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+
+.pin::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.pin::after {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: -33.8px;                 /* 14px half-width + 19.8px from center to tip */
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--ink);
+  border-radius: 50% 50% 50% 0;
+  background: radial-gradient(circle, var(--ink) 0 4px, var(--accent) 4.75px);
+  transform: rotate(-45deg);
+}
+
+/* Links and tools for a project. On a phone they close the chapter. */
+.meta {
+  margin-top: 18px;
+}
+
+/* 7 Contact and footer ---------------------------------------------------- */
 
 /* Contact is the second accent field: the page opens and closes on color. */
 
@@ -670,7 +921,7 @@ a:focus-visible {
   padding-block: 10px;
 }
 
-/* 7 Pinned bar ------------------------------------------------------------- */
+/* 8 Pinned bar ------------------------------------------------------------- */
 
 /* Once the top of the page is covered, a slim bar drops in with the section
    links. An accent marker sits behind the section being read, and an accent
@@ -754,7 +1005,7 @@ a:focus-visible {
   }
 }
 
-/* 8 Tablet: a label column (1-4) and a content column (5-12) --------------- */
+/* 9 Tablet: a label column (1-4) and a content column (5-12) --------------- */
 
 @media (min-width: 700px) {
   :root {
@@ -780,6 +1031,8 @@ a:focus-visible {
   .row > .items,
   .row > .figure,
   .row > .aside,
+  .intro > *,
+  .chapter-main,
   .footer > .colophon,
   .footer > .source {
     grid-column: 5 / -1;
@@ -819,6 +1072,59 @@ a:focus-visible {
     color: var(--ink);
   }
 
+  /* Chapters: the side column moves to the left of the main column and stays
+     in view, as a row's label does. */
+  .chapter {
+    padding-block: 24px 72px;
+  }
+
+  .chapter-main,
+  .chapter-side {
+    grid-row: 1;
+  }
+
+  .chapter-side {
+    grid-column: 1 / span 4;
+    order: 0;
+    position: sticky;
+    top: calc(var(--bar-h) + 20px);
+    align-self: start;
+    margin: 0;
+  }
+
+  .map {
+    aspect-ratio: 1;
+  }
+
+  .place figcaption {
+    display: block;
+  }
+
+  .coords {
+    display: block;
+  }
+
+  .meta .links {
+    display: block;
+  }
+
+  .meta .links a {
+    display: inline-block;
+  }
+
+  .meta .stack {
+    max-width: 16em;
+    margin-top: 10px;
+  }
+
+  .team {
+    margin-top: 56px;
+  }
+
+  .case .result strong {
+    font-size: clamp(2.75rem, 7cqw, 3.75rem);
+  }
+
   .label:not(.label-plain) {
     margin-top: -0.1rem;        /* capitals level with the body text */
   }
@@ -851,7 +1157,7 @@ a:focus-visible {
   }
 }
 
-/* 9 Desktop: three lines carry the page, at columns 1, 4 and 10 ------------- */
+/* 10 Desktop: three lines carry the page, at columns 1, 4 and 10 ------------ */
 
 @media (min-width: 1000px) {
   :root {
@@ -907,7 +1213,17 @@ a:focus-visible {
     padding: 0;
   }
 
-  /* Availability and contact links in its bottom corner. */
+  /* The portrait in its top right corner, level with the section links. The
+     second width keeps it clear of those links when the slab is narrow. */
+  .portrait {
+    grid-column: 10 / span 3;
+    grid-row: 1 / span 4;
+    align-self: start;
+    width: min(calc(var(--name-h) * 0.8), calc(100% - 7.25rem));
+    margin: var(--gutter) 0 0;
+  }
+
+  /* Contact links in its bottom corner. */
   .cta {
     grid-column: 10 / span 3;
     grid-row: 2 / span 3;
@@ -918,14 +1234,6 @@ a:focus-visible {
     height: calc(var(--name-gap) + var(--name-h));
     margin: 0;
     padding-bottom: var(--gutter);
-  }
-
-  .status {
-    margin-bottom: 0.9em;
-  }
-
-  .status::before {
-    display: none;
   }
 
   .hero-links {
@@ -1017,25 +1325,116 @@ a:focus-visible {
     max-width: none;
   }
 
-  /* Inside a team: title and description in 5 columns, result in the last 3. */
+  /* Chapters: the main column is the nine columns from 4 to 12, and repeats
+     them, so what is inside it lands on the same lines as the rest of the
+     page: text in the first five, numbers and dates in the last three. */
+  .chapter {
+    padding-block: 28px 104px;
+  }
+
+  .chapter-main {
+    grid-column: 4 / -1;
+  }
+
+  .chapter-main,
+  .chapter-head,
+  .team-head,
+  .case,
   .item {
     display: grid;
     grid-template-columns: repeat(9, minmax(0, 1fr));
     column-gap: var(--gutter);
+  }
+
+  .chapter-main {
+    align-content: start;
+  }
+
+  .chapter-main > *,
+  .chapter-head h3 {
+    grid-column: 1 / -1;
+  }
+
+  .chapter-side {
+    grid-column: 1 / span 3;
+    top: calc(var(--bar-h) + 24px);
+  }
+
+  .chapter-head .title,
+  .chapter-head .kind {
+    grid-column: 1 / span 6;
+  }
+
+  /* Dates on the line of the job title, in the last three columns. */
+  .chapter-head .when {
+    grid-column: 7 / span 3;
+    grid-row: 2;
+    align-self: end;
+    color: var(--ink);
+  }
+
+  .chapter-main > .body,
+  .chapter-main > .figure {
+    grid-column: 1 / span 5;
+  }
+
+  .chapter-main > .body {
+    margin-top: 18px;
+  }
+
+  .chapter-main > .media,
+  .chapter-main > .figure {
+    margin-top: 32px;
+  }
+
+  .banner img {
+    aspect-ratio: 2.35;
+  }
+
+  .team {
+    margin-top: 72px;
+  }
+
+  .team-head {
+    align-items: baseline;
+    padding-block: 16px 18px;
+  }
+
+  .team-head h4 {
+    grid-column: 1 / span 6;
+  }
+
+  .team-head .small {
+    grid-column: 7 / span 3;
+  }
+
+  /* Inside a team: title and description in 5 columns, result in the last 3. */
+  .item {
     padding-block: 20px 22px;
   }
 
+  .case {
+    padding-block: 26px 36px;
+  }
+
+  .case .title,
   .item .title {
     grid-column: 1 / span 5;
     grid-row: 1;
   }
 
+  .case .desc,
   .item .desc {
     grid-column: 1 / span 5;
     grid-row: 2;
   }
 
-  .result {
+  .case .desc {
+    margin-top: 8px;
+  }
+
+  .result,
+  .case .result {
     display: block;
     grid-column: 7 / span 3;
     grid-row: 1 / span 2;
@@ -1054,17 +1453,38 @@ a:focus-visible {
     margin-top: 6px;
   }
 
-  .links {
+  .case .result strong {
+    margin-top: -0.06em;        /* capitals level with the title */
+    font-size: clamp(2.5rem, 4.4cqw, 3.75rem);
+    letter-spacing: -0.035em;
+  }
+
+  .case .result .small {
+    margin-top: 10px;
+  }
+
+  .links,
+  .meta .links {
     display: block;
   }
 
-  .links a {
+  .links a,
+  .meta .links a {
     display: inline;
     padding: 0;
   }
 
   .stack {
     margin-top: 10px;
+  }
+
+  .intro {
+    padding-bottom: 28px;
+  }
+
+  .intro > * {
+    grid-column: 4 / span 5;
+    max-width: none;
   }
 
   .section-contact {
@@ -1094,21 +1514,26 @@ a:focus-visible {
   }
 }
 
-/* 10 Motion ----------------------------------------------------------------- */
+/* 11 Motion ----------------------------------------------------------------- */
 
 /* Everything here is extra. With this block removed, with scripts off, or on
    a device that asks for reduced motion, the page shows the same content in
    the same place; nothing waits on an animation to become readable.
 
-   Three things move, all along the grid:
+   Four things move, all along the grid:
    a  on load, the letters of the name rise into place and the block wipes in
    b  the top of the page holds still and the rest slides up over it
    c  the pinned bar drops in, and its marker slides between section links
+   d  pictures and maps wipe in the way the block did, and each pin drops
 
-   Content below the top of the page does not animate in. It is there to be
+   Text below the top of the page does not animate in. It is there to be
    read, and a reader scanning for one detail should never wait for it. */
 
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
   /* a */
   .name path {
     animation: rise 900ms var(--ease) backwards;
@@ -1135,6 +1560,7 @@ a:focus-visible {
   }
 
   .hero-nav,
+  .portrait,
   .role,
   .lead,
   .cta {
@@ -1168,9 +1594,39 @@ a:focus-visible {
   .bar ul::before {
     transition: transform 350ms var(--ease), width 350ms var(--ease);
   }
+
+  /* d  assets/site.js marks the pictures that start below the window as
+     "is-waiting" and removes the mark when each one is scrolled to. Nothing
+     is hidden unless that script is running. The clip ends 12px outside the
+     box so a frame drawn around a picture is not cut off. */
+  .reveal {
+    clip-path: inset(-12px);
+    transition: clip-path 800ms var(--ease);
+  }
+
+  .reveal.is-waiting {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  .pin::after {
+    transition: transform 520ms cubic-bezier(0.34, 1.4, 0.64, 1) 480ms, opacity 140ms linear 480ms;
+  }
+
+  .pin::before {
+    transition: transform 200ms var(--ease) 880ms;
+  }
+
+  .is-waiting .pin::after {
+    opacity: 0;
+    transform: translateY(-36px) rotate(-45deg);
+  }
+
+  .is-waiting .pin::before {
+    transform: scale(0);
+  }
 }
 
-/* 11 Print ---------------------------------------------------------------- */
+/* 12 Print ---------------------------------------------------------------- */
 
 @media print {
   :root {
@@ -1183,21 +1639,39 @@ a:focus-visible {
     display: none;
   }
 
-  .hero {
+  .hero,
+  .chapter-side {
     position: static;
   }
 
   .name path,
   .block,
   .hero-nav,
+  .portrait,
   .role,
   .lead,
   .cta {
     animation: none !important;
   }
 
+  .reveal {
+    clip-path: none !important;
+  }
+
+  .is-waiting .pin::before {
+    transform: none;
+  }
+
+  .is-waiting .pin::after {
+    opacity: 1;
+    transform: rotate(-45deg);
+  }
+
+  .case,
   .item,
-  .figure {
+  .figure,
+  .media,
+  .place {
     break-inside: avoid;
   }
 }

@@ -4,10 +4,90 @@
   The page is complete without this file. It only adds motion, and every part
   of it is paired with a block in assets/style.css ("Motion" and "Pinned bar").
 
+  0  let pictures and maps wipe in the first time they are scrolled to
   1  measure the top of the page, so it can hold still while the rest slides over
   2  publish two numbers while scrolling: --cover and --progress
   3  show the pinned bar and mark the section being read
 */
+
+// ------------------------------------------------------------------ 0
+// Each picture marked "reveal" that starts below the window is hidden until it
+// is scrolled to, then wipes in (and a map's pin drops). Pictures already on
+// screen are left alone, so nothing visible ever blinks out. If this script
+// never runs, or the reader asks for less motion, nothing is hidden at all.
+(function () {
+  "use strict";
+
+  var pictures = document.querySelectorAll(".reveal");
+  var wantsLessMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var waiting = [];
+  var checkQueued = false;
+
+  if (!pictures.length || wantsLessMotion) {
+    return;
+  }
+
+  for (var i = 0; i < pictures.length; i++) {
+    if (pictures[i].getBoundingClientRect().top > window.innerHeight) {
+      pictures[i].classList.add("is-waiting");
+      waiting.push(pictures[i]);
+    }
+  }
+
+  // Wait for the image itself, so the wipe uncovers a picture and not a gap.
+  // The timer is a backstop for an image that is slow or fails.
+  function show(picture) {
+    var image = picture.querySelector("img");
+    var shown = false;
+
+    function reveal() {
+      if (!shown) {
+        shown = true;
+        picture.classList.remove("is-waiting");
+      }
+    }
+
+    if (!image || image.complete) {
+      reveal();
+      return;
+    }
+    image.addEventListener("load", reveal, { once: true });
+    image.addEventListener("error", reveal, { once: true });
+    window.setTimeout(reveal, 1500);
+  }
+
+  // A picture is shown once its top edge is in the lower part of the window.
+  // (Measured by hand because a fully clipped element never counts as
+  // "intersecting" for an IntersectionObserver.)
+  function check() {
+    checkQueued = false;
+    var line = window.innerHeight * 0.88;
+
+    waiting = waiting.filter(function (picture) {
+      if (picture.getBoundingClientRect().top < line) {
+        show(picture);
+        return false;
+      }
+      return true;
+    });
+
+    if (!waiting.length) {
+      window.removeEventListener("scroll", queueCheck);
+      window.removeEventListener("resize", queueCheck);
+    }
+  }
+
+  function queueCheck() {
+    if (!checkQueued) {
+      checkQueued = true;
+      window.requestAnimationFrame(check);
+    }
+  }
+
+  window.addEventListener("scroll", queueCheck, { passive: true });
+  window.addEventListener("resize", queueCheck);
+})();
+
 (function () {
   "use strict";
 

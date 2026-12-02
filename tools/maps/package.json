@@ -1,0 +1,15 @@
+{
+  "name": "kevinpi-maps",
+  "private": true,
+  "type": "module",
+  "description": "Draws the location maps in public/assets. Not part of the site; run by hand.",
+  "scripts": {
+    "maps": "node gen-maps.mjs"
+  },
+  "dependencies": {
+    "d3-geo": "3.1.2",
+    "topojson-client": "3.1.0",
+    "us-atlas": "3.0.1",
+    "world-atlas": "2.0.2"
+  }
+}

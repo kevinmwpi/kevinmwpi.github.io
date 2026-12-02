@@ -1,0 +1,5 @@
+
+# tools/maps: downloaded data and installed packages
+tools/maps/node_modules/
+tools/maps/ne/
+tools/maps/package-lock.json

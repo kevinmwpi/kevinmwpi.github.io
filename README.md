@@ -3,8 +3,8 @@
 Personal site of Kevin Pi: <https://kevinpi.dev/>
 
 Plain HTML and CSS with no build step. Vercel serves the `public/` folder as
-it is. One small script, `public/assets/site.js`, adds the scroll motion, and
-the page reads the same without it.
+it is. One small script, `public/assets/site.js`, adds the motion, and the
+page reads the same without it.
 
 ## Files
 
@@ -12,23 +12,37 @@ the page reads the same without it.
 |---|---|
 | `public/index.html` | The whole page. All text lives here. |
 | `public/assets/style.css` | All styling, commented section by section. |
-| `public/assets/site.js` | Scroll motion only: about 140 commented lines, no dependencies. |
+| `public/assets/site.js` | Motion only: about 220 commented lines, no dependencies. |
 | `public/assets/fonts/` | The two web fonts, with their license and a note on how they were made. |
-| `public/assets/flash-golf-870.webp`, `flash-golf-1740.webp` | Flash Golf screenshot (hole 3, Colour Keys) at two sizes; the browser picks one. |
+| `public/assets/portrait-*.webp` | The portrait at the top of the page, at two sizes; the browser picks one. |
+| `public/assets/map-*.svg` | One map for each place worked. Drawn by `tools/maps`. |
+| `public/assets/capital-one-hq-*.webp` | Capital One's headquarters. Photo by ajay_suresh, CC BY 2.0 (credited beside it on the page). |
+| `public/assets/mso-home-*.webp` | Screenshot of the MarketSignalOS dashboard's home page. |
+| `public/assets/flash-golf-title-*.webp`, `flash-golf-*.webp` | Flash Golf screenshots: the title screen, and hole 3 (Colour Keys). |
 | `public/assets/og.png` | The image shown when the link is shared (1200 × 630). |
 | `public/assets/favicon.svg`, `public/favicon.ico`, `public/assets/apple-touch-icon.png` | Browser and home-screen icons: the initials KP in black on the blue. |
 | `public/404.html` | Shown for any address that does not exist. |
 | `public/robots.txt`, `public/sitemap.xml` | For search engines. |
 | `vercel.json` | Vercel settings: serve `public/`, send security headers, cache the fonts for a year. |
+| `tools/maps/` | The script that draws the maps. Not part of the site; see its README. |
 
 ## Editing
 
 - **Text:** edit `public/index.html`. Each section is marked with a comment
   (`<!-- Work -->`, `<!-- Projects -->`, and so on).
-- **A new project:** copy one `<div class="row is-link">` block inside the
-  Projects section and change its text and links. To give it a screenshot
-  or chart, add `has-figure` to the row's class and a `figure` element after
-  its `body`, as Flash Golf does.
+- **A new job:** copy one `<article class="chapter">` block inside the Work
+  section. It has two parts: `chapter-main` (the text) and `chapter-side`
+  (the map). For a new place, draw its map with `tools/maps` first.
+- **A piece of work inside a job:** a `case` is told at length with its
+  number set large; an `item` is a sentence or two. Copy whichever fits.
+- **A new project:** copy one `<div class="row is-link">` block at the end
+  of the Projects section and change its text and links. A project with a
+  screenshot is a `chapter` instead, as MarketSignalOS and Flash Golf are:
+  its side column holds the links.
+- **A picture:** save it as WebP at two widths and list both in `srcset`,
+  as the existing ones do. Every image needs `width`, `height` and `alt`.
+  Images, fonts and scripts must be files in this repository: the security
+  headers in `vercel.json` block anything loaded from another site.
 - **The MarketSignalOS chart** is a plain table in `public/index.html`. The
   counts come from the project's gate attrition report of 2026-09-10. Each
   bar's length is one rule in `public/assets/style.css` (search for
@@ -77,6 +91,14 @@ three lines only: columns 1, 4 and 10. The name at the top is drawn as vector
 outlines of the bold typeface, so it scales with the page and lines up with
 those columns exactly.
 
+Work and the two largest projects are "chapters". On a wide screen a
+chapter's side column (a map, or a project's links) sits in columns 1 to 3
+and stays in view while its text scrolls past in columns 4 to 12.
+
+The maps are all drawn at one scale, about 900 km across, with the place at
+the exact center. The pin is not part of the map file: the stylesheet draws
+it in the middle, so a map can be cropped to any shape and stay correct.
+
 The typeface is a subset of TeX Gyre Heros, a free Helvetica-compatible font.
 See `public/assets/fonts/README.md` for its license.
 
@@ -87,8 +109,8 @@ Black on off-white, plus one color: a baby blue (`--accent` at the top of
 Kevin: the block beside the name with its links, the Contact section, the
 row or link under the pointer, and the marker on the pinned bar. It is too
 light to read as text on the page, so it is only ever a field behind black
-text or a shape. The one other color on the page is the Flash Golf
-screenshot.
+text or a shape. The pin on each map is the same blue. Everything else in
+color is a photograph or a screenshot.
 
 The icons and the share image carry the same blue as a fixed value. If
 `--accent` changes, they need redrawing too.
@@ -108,6 +130,8 @@ motion.
 - Once the name is covered, a bar is pinned to the top with the section
   links, a marker on the section being read and a line showing progress
   through the page.
+- Pictures and maps wipe in the first time they are scrolled to, the way the
+  blue block does on load, and each map's pin drops into place.
 
-Everything below the top of the page is simply there: nothing fades or
-slides in, so a reader scanning for one detail never waits for it.
+Text below the top of the page is simply there: it never fades or slides in,
+so a reader scanning for one detail never waits for it.
