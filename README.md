@@ -16,7 +16,7 @@ page reads the same without it.
 | `public/assets/fonts/` | The two web fonts, with their license and a note on how they were made. |
 | `public/assets/portrait-*.webp` | The portrait at the top of the page, at two sizes; the browser picks one. |
 | `public/assets/map-*.svg` | One map for each place worked. Drawn by `tools/maps`. |
-| `public/assets/capital-one-hq-*.webp` | Capital One's headquarters. Photo by ajay_suresh, CC BY 2.0 (credited beside it on the page). |
+| `public/assets/capital-one-tower-*.webp` | Capital One's headquarters at sunset. Kevin's own photo, cropped square. |
 | `public/assets/mso-home-*.webp` | Screenshot of the MarketSignalOS dashboard's home page. |
 | `public/assets/flash-golf-title-*.webp`, `flash-golf-*.webp` | Flash Golf screenshots: the title screen, and hole 3 (Colour Keys). |
 | `public/assets/festie-home-*.webp` | Screenshot of the Festie website's home page. |
