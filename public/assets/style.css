@@ -268,7 +268,8 @@ a:focus-visible {
 
 /* The portrait sits on the block, at its right-hand end. It is the one round
    shape on a page of rectangles, so it reads as a face before it reads as
-   layout. Its width follows the height of the name, so it always fits. */
+   layout. Its width follows the height of the name, so it always fits. A
+   ring in the paper color keeps the edge of the photograph off the blue. */
 .portrait {
   grid-column: 1 / -1;
   grid-row: 3;
@@ -278,6 +279,7 @@ a:focus-visible {
   height: auto;
   aspect-ratio: 1;
   margin: var(--name-gap) calc(var(--inset) - var(--bleed)) 0 0;
+  border: 3px solid var(--paper);
   border-radius: 50%;
   object-fit: cover;
 }
@@ -1034,6 +1036,10 @@ a:focus-visible {
     padding-bottom: 24px;
   }
 
+  .portrait {
+    border-width: 4px;
+  }
+
   .hero-nav ul {
     justify-content: flex-start;
     column-gap: 20px;
@@ -1241,6 +1247,7 @@ a:focus-visible {
     align-self: start;
     width: var(--size);
     margin: calc((var(--slab-h) - 2rem - var(--size)) / 2) 0 0;
+    border-width: 5px;
   }
 
   /* The role and the contact links along its bottom edge. The wrapper starts
