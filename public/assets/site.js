@@ -5,6 +5,7 @@
   of it is paired with a block in assets/style.css ("Motion" and "Pinned bar").
 
   0  let pictures and maps wipe in the first time they are scrolled to
+     and run the two arrow buttons on the strip of photographs
   1  measure the top of the page, so it can hold still while the rest slides over
   2  publish two numbers while scrolling: --cover and --progress
   3  show the pinned bar and mark the section being read
@@ -86,6 +87,64 @@
 
   window.addEventListener("scroll", queueCheck, { passive: true });
   window.addEventListener("resize", queueCheck);
+})();
+
+// The strip of photographs scrolls sideways on its own. These two buttons move
+// it by most of its width at a time, and go quiet at either end. They are
+// hidden in the page until this runs, so there is never a dead button.
+(function () {
+  "use strict";
+
+  var strip = document.querySelector(".strip");
+  var buttons = document.querySelectorAll(".strip-buttons button");
+  var wantsLessMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var updateQueued = false;
+
+  if (!strip || !buttons.length) {
+    return;
+  }
+
+  // Which buttons still lead somewhere? "aria-disabled" is used and not
+  // "disabled", so a button keeps keyboard focus when it reaches the end.
+  function update() {
+    updateQueued = false;
+    var furthest = strip.scrollWidth - strip.clientWidth;
+
+    for (var i = 0; i < buttons.length; i++) {
+      var direction = Number(buttons[i].getAttribute("data-slide"));
+      var atEnd = direction < 0 ? strip.scrollLeft <= 1 : strip.scrollLeft >= furthest - 1;
+      buttons[i].setAttribute("aria-disabled", atEnd ? "true" : "false");
+    }
+  }
+
+  function queueUpdate() {
+    if (!updateQueued) {
+      updateQueued = true;
+      window.requestAnimationFrame(update);
+    }
+  }
+
+  function slide(event) {
+    var button = event.currentTarget;
+    if (button.getAttribute("aria-disabled") === "true") {
+      return;
+    }
+    strip.scrollBy({
+      left: Number(button.getAttribute("data-slide")) * strip.clientWidth * 0.85,
+      behavior: wantsLessMotion ? "auto" : "smooth"
+    });
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener("click", slide);
+  }
+
+  strip.addEventListener("scroll", queueUpdate, { passive: true });
+  window.addEventListener("resize", queueUpdate);
+  window.addEventListener("load", queueUpdate);
+
+  buttons[0].parentNode.hidden = false;
+  update();
 })();
 
 (function () {

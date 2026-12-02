@@ -21,6 +21,7 @@ page reads the same without it.
 | `public/assets/flash-golf-title-*.webp`, `flash-golf-*.webp` | Flash Golf screenshots: the title screen, and hole 3 (Colour Keys). |
 | `public/assets/festie-home-*.webp` | Screenshot of the Festie website's home page. |
 | `public/assets/recall-lab-*.webp`, `hy-arrows-*.webp` | Screenshots of Recall Lab (with a sample deck) and HY Arrows Trainer (with its starter cards). |
+| `public/assets/outside-*.webp` | Kevin's own photos for the "Outside work" strip, each at two sizes (600 and 840 pixels tall). |
 | `public/assets/og.png` | The image shown when the link is shared (1200 × 630). |
 | `public/assets/favicon.svg`, `public/favicon.ico`, `public/assets/apple-touch-icon.png` | Browser and home-screen icons: the initials KP in black on the blue. |
 | `public/404.html` | Shown for any address that does not exist. |
@@ -43,6 +44,11 @@ page reads the same without it.
   are: its side column holds the links. A small project can carry a smaller
   picture and stay a row: add `has-figure` to the row and a `figure` after
   its `body`, as Recall Lab does.
+- **A photo in the "Outside work" strip:** copy one `<li>` in the strip at
+  the end of the Background section. Save the photo as WebP 600 and 840
+  pixels tall; any shape works, because the strip sets every photo to the
+  same height and lets the width follow. Give it a short caption and an
+  `alt` that says what is in it.
 - **A picture:** save it as WebP at two widths and list both in `srcset`,
   as the existing ones do. Every image needs `width`, `height` and `alt`.
   Images, fonts and scripts must be files in this repository: the security
@@ -138,6 +144,9 @@ motion.
   through the page.
 - Pictures and maps wipe in the first time they are scrolled to, the way the
   blue block does on load, and each map's pin drops into place.
+- The strip of photos under Background slides sideways when the reader
+  moves it: by touch, trackpad, keyboard, scrollbar or its two arrow
+  buttons. It never moves on its own.
 
 Text below the top of the page is simply there: it never fades or slides in,
 so a reader scanning for one detail never waits for it.

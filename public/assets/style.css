@@ -897,6 +897,108 @@ a:focus-visible {
   margin-top: 18px;
 }
 
+/* Outside work: a strip of photographs that slides sideways. It is an ordinary
+   scrolling box, so touch, a trackpad, the keyboard and the scrollbar all
+   work with no script; assets/site.js only adds two arrow buttons. Every
+   photograph is the same height, so upright and wide ones keep their own
+   shape and nothing is cropped. On a phone the strip runs off both edges of
+   the screen. When there is a label column it starts on the text line and
+   runs off to the right, which is what says there is more to see. */
+
+.strip {
+  margin: 16px calc(-1 * var(--bleed)) 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-left: var(--bleed);
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) transparent;
+}
+
+.strip:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.strip ul {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  padding: 0 var(--bleed) 14px;
+}
+
+.strip li {
+  scroll-snap-align: start;
+}
+
+.strip figure {
+  width: min-content;           /* a long caption wraps under its photograph */
+  margin: 0;
+}
+
+/* Three quarters of the screen's text width at most, so that a wide
+   photograph still fits on a phone without being cut. */
+.strip img {
+  display: block;
+  width: auto;
+  height: 260px;                /* for browsers without container units */
+  height: min(300px, 75cqw);
+}
+
+.strip figcaption {
+  margin-top: 8px;
+}
+
+/* The two arrow buttons. They stay hidden until the script that runs them
+   has loaded, so there is never a button that does nothing. */
+.strip-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.strip-buttons[hidden] {
+  display: none;
+}
+
+.strip-buttons button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.strip-buttons button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.strip-buttons svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+/* At either end of the strip the button that leads nowhere goes quiet. */
+.strip-buttons button[aria-disabled="true"] {
+  border-color: var(--rule);
+  color: var(--rule);
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .strip-buttons button:not([aria-disabled="true"]):hover {
+    background: var(--accent);
+  }
+}
+
 /* 7 Contact and footer ---------------------------------------------------- */
 
 /* Contact is the second accent field: the page opens and closes on color. */
@@ -1090,6 +1192,23 @@ a:focus-visible {
     font-size: 1.125rem;
     line-height: 1.5;
     color: var(--ink);
+  }
+
+  /* The strip of photographs starts on the text line and runs off the right
+     edge only. */
+  .row > .strip {
+    grid-column: 5 / -1;
+    margin: 20px calc(-1 * var(--bleed)) 0 0;
+    scroll-padding-left: 0;
+  }
+
+  .strip ul {
+    gap: 16px;
+    padding-left: 0;
+  }
+
+  .strip img {
+    height: 340px;
   }
 
   /* Chapters: the side column moves to the left of the main column and stays
@@ -1358,6 +1477,20 @@ a:focus-visible {
 
   .row.has-figure > .figure {
     grid-row: 2;
+  }
+
+  .row > .strip {
+    grid-column: 4 / -1;
+    grid-row: 2;
+    margin-top: 24px;
+  }
+
+  .strip ul {
+    gap: var(--gutter);
+  }
+
+  .strip img {
+    height: 420px;
   }
 
   .body,
@@ -1692,6 +1825,23 @@ a:focus-visible {
 
   .reveal {
     clip-path: none !important;
+  }
+
+  .strip {
+    overflow: visible;
+  }
+
+  .strip ul {
+    flex-wrap: wrap;
+    width: auto;
+  }
+
+  .strip img {
+    height: 200px;
+  }
+
+  .strip-buttons {
+    display: none;
   }
 
   .is-waiting .pin::before {
