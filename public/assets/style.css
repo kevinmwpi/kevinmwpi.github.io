@@ -532,6 +532,11 @@ a:focus-visible {
   margin-top: 8px;
 }
 
+/* A hairline frame, for a pale screenshot that would dissolve into the paper. */
+.framed img {
+  border: 1px solid var(--ink);
+}
+
 /* MarketSignalOS: wallets left after each gate. A table, so every number can
    be read and copied; the bars only show the scale of each drop. */
 

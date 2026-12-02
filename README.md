@@ -20,6 +20,7 @@ page reads the same without it.
 | `public/assets/mso-home-*.webp` | Screenshot of the MarketSignalOS dashboard's home page. |
 | `public/assets/flash-golf-title-*.webp`, `flash-golf-*.webp` | Flash Golf screenshots: the title screen, and hole 3 (Colour Keys). |
 | `public/assets/festie-home-*.webp` | Screenshot of the Festie website's home page. |
+| `public/assets/recall-lab-*.webp`, `hy-arrows-*.webp` | Screenshots of Recall Lab (with a sample deck) and HY Arrows Trainer (with its starter cards). |
 | `public/assets/og.png` | The image shown when the link is shared (1200 × 630). |
 | `public/assets/favicon.svg`, `public/favicon.ico`, `public/assets/apple-touch-icon.png` | Browser and home-screen icons: the initials KP in black on the blue. |
 | `public/404.html` | Shown for any address that does not exist. |
@@ -39,7 +40,9 @@ page reads the same without it.
 - **A new project:** copy one `<div class="row is-link">` block at the end
   of the Projects section and change its text and links. A project with a
   screenshot is a `chapter` instead, as MarketSignalOS, Flash Golf and Festie
-  are: its side column holds the links.
+  are: its side column holds the links. A small project can carry a smaller
+  picture and stay a row: add `has-figure` to the row and a `figure` after
+  its `body`, as Recall Lab does.
 - **A picture:** save it as WebP at two widths and list both in `srcset`,
   as the existing ones do. Every image needs `width`, `height` and `alt`.
   Images, fonts and scripts must be files in this repository: the security

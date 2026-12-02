@@ -279,8 +279,8 @@
       </div>
     </section>
 
-    <!-- Projects. The first three are chapters with a screenshot; the rest are
-         rows. -->
+    <!-- Projects. The first three are chapters with a wide screenshot; the two
+         small ones are rows with a smaller one. -->
     <section class="section" id="projects" aria-labelledby="projects-heading">
       <h2 id="projects-heading">Projects</h2>
 
@@ -395,7 +395,7 @@
 
       <div class="table">
 
-        <div class="row is-link">
+        <div class="row is-link has-figure">
           <div class="label">
             <h3>Recall Lab</h3>
             <p class="kind small">Flashcard study tool</p>
@@ -403,15 +403,20 @@
           <div class="body">
             <p>A flashcard tool for focused study. Paste in a whole study set, review with or without a Pomodoro timer, and track a rolling 0–100 familiarity score for each card that accounts for how quickly you recall it.</p>
           </div>
+          <figure class="figure framed reveal">
+            <img src="assets/recall-lab-870.webp" srcset="assets/recall-lab-870.webp 870w, assets/recall-lab-1740.webp 1740w" sizes="(min-width: 1440px) 553px, (min-width: 1000px) 39vw, (min-width: 700px) 62vw, 100vw" width="1740" height="979" alt="Recall Lab with one study set open. A knowledge map sorts its 8 cards into 5 strong, 2 inconsistent and 1 unfamiliar, beside a choice of study sessions." loading="lazy" decoding="async">
+            <figcaption class="small">A sample deck after one session. Each card’s score moves with how well, and how quickly, it was recalled.</figcaption>
+          </figure>
           <div class="aside">
             <ul class="links">
-              <li><a class="stretch" href="https://github.com/kevinmwpi/recall-lab">Code<span class="visually-hidden">: Recall Lab</span></a></li>
+              <li><a class="stretch" href="https://study-techniques-lab.kppi.chatgpt.site">Live app<span class="visually-hidden">: Recall Lab</span></a></li>
+              <li><a href="https://github.com/kevinmwpi/recall-lab">Code<span class="visually-hidden">: Recall Lab</span></a></li>
             </ul>
             <p class="stack small">TypeScript, React, Next.js (vinext), Vite, Tailwind CSS</p>
           </div>
         </div>
 
-        <div class="row is-link">
+        <div class="row is-link has-figure">
           <div class="label">
             <h3>HY Arrows Trainer</h3>
             <p class="kind small">Physiology study app</p>
@@ -419,6 +424,10 @@
           <div class="body">
             <p>A small app for drilling physiology “arrow” questions, where you predict which values go up, go down or stay the same. It tracks accuracy for each variable as well as each card, so recurring mistakes show up as patterns.</p>
           </div>
+          <figure class="figure framed reveal">
+            <img src="assets/hy-arrows-870.webp" srcset="assets/hy-arrows-870.webp 870w, assets/hy-arrows-1740.webp 1740w" sizes="(min-width: 1440px) 553px, (min-width: 1000px) 39vw, (min-width: 700px) 62vw, 100vw" width="1740" height="979" alt="HY Arrows Trainer, headed Learn the arrow logic, not just the answer key. Below are tabs for Practice, Learn, Flashcards, Dashboard, Import and Builder, and the first of 16 questions, on high aldosterone." loading="lazy" decoding="async">
+            <figcaption class="small">The practice screen, with the starter cards that ship in the repository.</figcaption>
+          </figure>
           <div class="aside">
             <ul class="links">
               <li><a class="stretch" href="https://github.com/kevinmwpi/hy-arrows-trainer">Code<span class="visually-hidden">: HY Arrows Trainer</span></a></li>
