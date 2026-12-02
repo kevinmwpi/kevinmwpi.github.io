@@ -87,10 +87,13 @@
     <!-- The portrait sits on the accent block at every width. -->
     <img class="portrait" src="assets/portrait-270.webp" srcset="assets/portrait-270.webp 270w, assets/portrait-540.webp 540w" sizes="(min-width: 1300px) 206px, (min-width: 1000px) 150px, (min-width: 700px) 140px, 80px" width="540" height="540" alt="Kevin Pi, smiling, in front of a waterfall in an autumn forest.">
 
-    <p class="role">Software engineer<span class="visually-hidden">, </span><span class="place">Scotts Valley, California</span></p>
-    <p class="lead">I work at Heron Power, a startup building <span class="nowrap">solid-state</span> transformers. Before that I spent a little over two years at Capital One building observability infrastructure and automation on AWS, and data systems for HR. In between I built my own projects, from a <span class="nowrap">prediction-market</span> research pipeline to an online <span class="nowrap">co-op</span> game.</p>
+    <p class="lead">I work at Heron Power, a startup building <span class="nowrap">solid-state</span> transformers. Before that I spent a little over two years at Capital One building observability infrastructure and automation on AWS, and data systems for HR.</p>
 
+    <!-- The role and the contact links. On a phone they are placed separately
+         (the role sits in the accent block beside PI). On a desktop they sit
+         together at the foot of the accent block. -->
     <div class="cta">
+      <p class="role">Software engineer<span class="sep">, </span><span class="place">Scotts Valley, California</span></p>
       <ul class="hero-links">
         <li><a href="https://github.com/kevinmwpi">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/kmpi">LinkedIn</a></li>
@@ -121,7 +124,7 @@
               <p class="when">Nov&nbsp;2026 – present</p>
             </header>
             <div class="body">
-              <p>Heron Power builds <span class="nowrap">solid-state</span> transformers for data centers, solar farms and <span class="nowrap">grid-scale</span> batteries. I joined as a software engineer in November&nbsp;2026.</p>
+              <p>Heron Power builds the <a href="https://heronpower.com/">Heron Link</a>, a <span class="nowrap">solid-state</span> transformer for data centers, solar farms and <span class="nowrap">grid-scale</span> batteries. I joined as a software engineer in November&nbsp;2026.</p>
             </div>
           </div>
           <figure class="chapter-side place">
@@ -276,13 +279,13 @@
       </div>
     </section>
 
-    <!-- Projects. The first two are chapters with a screenshot; the rest are
+    <!-- Projects. The first three are chapters with a screenshot; the rest are
          rows. -->
     <section class="section" id="projects" aria-labelledby="projects-heading">
       <h2 id="projects-heading">Projects</h2>
 
       <div class="intro">
-        <p>Personal projects from 2026, built largely by directing AI coding agents (Claude Code and Codex).</p>
+        <p>Personal projects from 2026, between Capital One and Heron Power, built largely by directing AI coding agents (Claude Code and Codex).</p>
       </div>
 
       <div class="chapters">
@@ -362,25 +365,35 @@
           </div>
         </article>
 
-      </div>
+        <article class="chapter" aria-labelledby="project-festie">
+          <div class="chapter-main">
+            <header class="chapter-head">
+              <h3 id="project-festie">Festie</h3>
+              <p class="kind">Offline-first festival app</p>
+            </header>
 
-      <div class="table">
+            <figure class="media shot reveal">
+              <a href="https://joinfestie.com/"><img src="assets/festie-home-870.webp" srcset="assets/festie-home-870.webp 870w, assets/festie-home-1740.webp 1740w" sizes="(min-width: 1440px) 1014px, (min-width: 1000px) calc(75vw - 66px), (min-width: 700px) calc(66.7vw - 48px), calc(100vw - 40px)" width="1740" height="979" alt="Open the Festie website. Screenshot of its home page: the name Festie above a ring of screens from the app, and the line Plan your festival with your crew." loading="lazy" decoding="async"></a>
+              <figcaption class="small">The home page of joinfestie.com, with screens from the app.</figcaption>
+            </figure>
 
-        <div class="row is-link">
-          <div class="label">
-            <h3>Festival App</h3>
-            <p class="kind small">Offline-first mobile app</p>
+            <div class="body">
+              <p>An app for planning a festival with friends: personal and combined schedules, group invites and meetup points. The Expo client keeps a local SQLite cache and queues changes for sync with retry and backoff. The backend is Supabase: PostgreSQL with row-level security policies, edge functions for one-time-passcode sign-in and invites, and SQL tests for the policies.</p>
+              <p>An MVP in progress: built, with unit tests for the scheduling and sync logic, but not yet verified end to end on a device.</p>
+            </div>
           </div>
-          <div class="body">
-            <p>An app for planning a festival with friends: personal and combined schedules, group invites and meetup points. The Expo client keeps a local SQLite cache and queues changes for sync with retry and backoff. The backend is Supabase: PostgreSQL with row-level security policies, edge functions for one-time-passcode sign-in and invites, and SQL tests for the policies. An MVP in progress: built, with unit tests for the scheduling and sync logic, but not yet verified end to end on a device.</p>
-          </div>
-          <div class="aside">
+          <div class="chapter-side meta">
             <ul class="links">
-              <li><a class="stretch" href="https://github.com/kevinmwpi/festival_app_codex">Code<span class="visually-hidden">: Festival App</span></a></li>
+              <li><a href="https://joinfestie.com/">Website<span class="visually-hidden">: Festie</span></a></li>
+              <li><a href="https://github.com/kevinmwpi/festival_app_codex">Code<span class="visually-hidden">: Festie</span></a></li>
             </ul>
             <p class="stack small">TypeScript, React Native, Expo, Supabase, PostgreSQL, SQLite, Turborepo</p>
           </div>
-        </div>
+        </article>
+
+      </div>
+
+      <div class="table">
 
         <div class="row is-link">
           <div class="label">

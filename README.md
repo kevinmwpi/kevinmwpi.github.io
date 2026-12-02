@@ -19,6 +19,7 @@ page reads the same without it.
 | `public/assets/capital-one-hq-*.webp` | Capital One's headquarters. Photo by ajay_suresh, CC BY 2.0 (credited beside it on the page). |
 | `public/assets/mso-home-*.webp` | Screenshot of the MarketSignalOS dashboard's home page. |
 | `public/assets/flash-golf-title-*.webp`, `flash-golf-*.webp` | Flash Golf screenshots: the title screen, and hole 3 (Colour Keys). |
+| `public/assets/festie-home-*.webp` | Screenshot of the Festie website's home page. |
 | `public/assets/og.png` | The image shown when the link is shared (1200 × 630). |
 | `public/assets/favicon.svg`, `public/favicon.ico`, `public/assets/apple-touch-icon.png` | Browser and home-screen icons: the initials KP in black on the blue. |
 | `public/404.html` | Shown for any address that does not exist. |
@@ -37,8 +38,8 @@ page reads the same without it.
   number set large; an `item` is a sentence or two. Copy whichever fits.
 - **A new project:** copy one `<div class="row is-link">` block at the end
   of the Projects section and change its text and links. A project with a
-  screenshot is a `chapter` instead, as MarketSignalOS and Flash Golf are:
-  its side column holds the links.
+  screenshot is a `chapter` instead, as MarketSignalOS, Flash Golf and Festie
+  are: its side column holds the links.
 - **A picture:** save it as WebP at two widths and list both in `srcset`,
   as the existing ones do. Every image needs `width`, `height` and `alt`.
   Images, fonts and scripts must be files in this repository: the security
@@ -89,9 +90,11 @@ apply on Vercel.
 A 12-column grid runs through the whole page. On a desktop, text starts on
 three lines only: columns 1, 4 and 10. The name at the top is drawn as vector
 outlines of the bold typeface, so it scales with the page and lines up with
-those columns exactly.
+the columns exactly. On a desktop it spans seven of them, and the blue block
+beside it takes the other five: section links, the portrait in the middle,
+then the role and contact links.
 
-Work and the two largest projects are "chapters". On a wide screen a
+Work and the three largest projects are "chapters". On a wide screen a
 chapter's side column (a map, or a project's links) sits in columns 1 to 3
 and stays in view while its text scrolls past in columns 4 to 12.
 

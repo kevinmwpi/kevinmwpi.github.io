@@ -131,7 +131,8 @@ a:focus-visible {
   }
 }
 
-.visually-hidden {
+.visually-hidden,
+.sep {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -309,7 +310,14 @@ a:focus-visible {
   text-wrap: balance;           /* even line lengths, no stray last word */
 }
 
+/* The role and the contact links share a wrapper so that a desktop can set
+   them together. Here the wrapper steps aside and each is placed on its own:
+   the role in the block above, the links under the introduction. */
 .cta {
+  display: contents;
+}
+
+.hero-links {
   grid-column: 1 / -1;
   grid-row: 5;
   margin-top: 10px;
@@ -1026,7 +1034,7 @@ a:focus-visible {
   }
 
   .lead,
-  .cta,
+  .hero-links,
   .row > .body,
   .row > .items,
   .row > .figure,
@@ -1165,7 +1173,8 @@ a:focus-visible {
     --gutter: 24px;
     --bleed: var(--gutter);
     --bar-h: 48px;
-    --name-w: calc(75cqw - var(--gutter) / 4);   /* KEVIN spans 9 of 12 columns */
+    --name-w: calc(58.333cqw - 5 * var(--gutter) / 12);   /* KEVIN spans 7 of 12 columns */
+    --slab-h: calc(2 * var(--name-h) + var(--name-gap));  /* two lines of the name */
   }
 
   .hero {
@@ -1174,37 +1183,34 @@ a:focus-visible {
   }
 
   .name-first {
-    grid-column: 1 / span 9;
+    grid-column: 1 / span 7;
     grid-row: 1;
   }
 
   .name-last {
-    grid-column: 1 / span 9;
+    grid-column: 1 / span 7;
     grid-row: 2 / span 3;
   }
 
-  /* The accent block becomes a slab in the right-hand column, as tall as the
-     two lines of the name and pressed against the N. */
+  /* The accent block becomes a slab beside the name: five columns wide, as
+     tall as the two lines of the name and pressed against the N. Top to
+     bottom it holds the section links, the portrait, the role and the
+     contact links. */
   .block {
-    grid-column: 10 / span 3;
+    grid-column: 8 / span 5;
     grid-row: 1 / span 4;
     align-self: start;
-    height: calc(2 * var(--name-h) + var(--name-gap));
+    height: var(--slab-h);
     margin: 0 calc(-1 * var(--bleed)) 0 calc(-1 * var(--bleed) - 2px);
   }
 
-  /* Section links in its top corner. */
+  /* Section links along its top edge. */
   .hero-nav {
-    grid-column: 10 / span 3;
+    grid-column: 8 / span 5;
     grid-row: 1;
     align-self: start;
     margin-top: calc(var(--gutter) + var(--trim));
     padding: 0;
-  }
-
-  .hero-nav ul,
-  .hero-links {
-    display: block;
   }
 
   .hero-nav a,
@@ -1213,50 +1219,67 @@ a:focus-visible {
     padding: 0;
   }
 
-  /* The portrait in its top right corner, level with the section links. The
-     second width keeps it clear of those links when the slab is narrow. */
+  /* The portrait in the middle of the slab: centered across it, and halfway
+     between the line of links above and the two lines below (those two lines
+     are 2rem taller than the one, so the middle sits 1rem higher). It is as
+     large as that gap allows, up to 15rem. */
   .portrait {
-    grid-column: 10 / span 3;
+    --size: min(15rem, calc(var(--slab-h) - 10.5rem));
+    grid-column: 8 / span 5;
     grid-row: 1 / span 4;
+    justify-self: center;
     align-self: start;
-    width: min(calc(var(--name-h) * 0.8), calc(100% - 7.25rem));
-    margin: var(--gutter) 0 0;
+    width: var(--size);
+    margin: calc((var(--slab-h) - 2rem - var(--size)) / 2) 0 0;
   }
 
-  /* Contact links in its bottom corner. */
+  /* The role and the contact links along its bottom edge. The wrapper starts
+     under KEVIN and is as tall as PI, so its foot is the foot of the slab. */
   .cta {
-    grid-column: 10 / span 3;
+    grid-column: 8 / span 5;
     grid-row: 2 / span 3;
     align-self: start;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     height: calc(var(--name-gap) + var(--name-h));
-    margin: 0;
     padding-bottom: var(--gutter);
+  }
+
+  .role {
+    align-self: flex-start;
+    margin: 0 0 4px;
+    font-size: clamp(1rem, 1.75cqw, 1.125rem);
+    white-space: nowrap;
+  }
+
+  .role .place {
+    display: inline;
+  }
+
+  /* The comma between the role and the place, now that they share a line. */
+  .role .sep {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: pre;
   }
 
   .hero-links {
     margin: 0 0 var(--trim);     /* last line sits one gutter above the edge */
   }
 
-  /* The introduction hangs from the top of PI, on the paper. */
-  .role,
+  /* The introduction hangs from the top of PI, on the paper, and stops one
+     gutter short of the slab. */
   .lead {
-    grid-column: 4 / span 5;
-  }
-
-  .role {
-    grid-row: 2;
+    grid-column: 4 / span 4;
+    grid-row: 2 / span 3;
     align-self: start;
-    margin: calc(var(--name-gap) + var(--trim)) 0 0;
-    font-size: clamp(1.125rem, 1.5cqw, 1.3125rem);
-  }
-
-  .lead {
-    grid-row: 3;
-    margin-top: 0.9em;
-    font-size: clamp(1.125rem, 1.5cqw, 1.3125rem);
+    margin-top: calc(var(--name-gap) + var(--trim));
+    padding-right: var(--gutter);
+    font-size: clamp(1rem, 1.5cqw, 1.125rem);
   }
 
   /* On the slab a link is marked in black instead of the accent. */
@@ -1563,7 +1586,7 @@ a:focus-visible {
   .portrait,
   .role,
   .lead,
-  .cta {
+  .hero-links {
     animation: settle 600ms var(--ease) 550ms backwards;
   }
 
@@ -1650,7 +1673,7 @@ a:focus-visible {
   .portrait,
   .role,
   .lead,
-  .cta {
+  .hero-links {
     animation: none !important;
   }
 
