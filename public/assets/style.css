@@ -767,7 +767,7 @@ a:focus-visible {
   letter-spacing: -0.01em;
 }
 
-/* A screenshot across the main column. */
+/* A photograph or a screenshot across the main column. */
 
 .media {
   margin: 0;
@@ -782,6 +782,15 @@ a:focus-visible {
 .media figcaption {
   max-width: 36em;
   margin-top: 8px;
+}
+
+/* The headquarters photograph is twice as wide as it is tall, with the tower
+   to the right of center. On a phone that band would be very shallow, so it
+   is cropped to 3:2 around the tower. */
+.banner img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: 80% 50%;
 }
 
 /* A screenshot is a link to the thing it shows. A hairline frame keeps a
@@ -1120,6 +1129,10 @@ a:focus-visible {
   .meta .stack {
     max-width: 16em;
     margin-top: 10px;
+  }
+
+  .banner img {
+    aspect-ratio: 2;
   }
 
   .team {
